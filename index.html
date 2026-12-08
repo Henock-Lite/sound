@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Écoute Audio </title>
+</head>
+<body oncontextmenu="return false;">
+
+  <div class="card">
+    <!-- ÉTAPE 1 : FORMULAIRE D'IDENTIFICATION -->
+    <div id="gate-section">
+      <span class="badge">Accès contrôlé</span>
+      <h1>Identification requise</h1>
+      <p class="subtitle">Veuillez renseigner votre nom et une adresse e-mail valide pour accéder à l'audio.</p>
+
+      <div class="expired-box" id="expired-box">
+        La période de disponibilité de 60 jours pour cette page est expirée.
+      </div>
+
+      <form id="access-form" novalidate>
+        <input type="hidden" name="subject" id="mail-subject" value="Nouvelle écoute de votre fichier audio">
+        <input type="hidden" name="Suivi_visiteur" id="visitor-history" value="">
+
+        <div class="form-group">
+          <label for="listener-name">Votre nom complet *</label>
+          <input type="text" id="listener-name" name="Nom"  required>
+          <div class="error-msg" id="name-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="listener-email">Votre adresse e-mail *</label>
+          <input type="email" id="listener-email" name="Email" required>
+          <div class="error-msg" id="email-error"></div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">Accéder à l'audio</button>
+      </form>
+    </div>
+
+    <!-- ÉTAPE 2 : LECTEUR AUDIO -->
+    <div id="player-section">
+      <span class="badge">Écoute uniquement</span>
+      <h1>Entretien Audio</h1>
+      <p class="subtitle">Document confidentiel — Lecture en streaming</p>
+      <div class="listener-tag" id="welcome-user"></div>
+
+      <audio id="audio-player" preload="metadata" controlsList="nodownload">
+        <source src="audio/Entretien .m4a" type="audio/mp4">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+
+      <div class="controls">
+        <button class="play-btn" id="play-pause-btn" aria-label="Lecture / Pause">▶</button>
+
+        <div class="progress-container">
+          <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+          <div class="time-row">
+            <span id="current-time">00:00</span>
+            <span id="duration">00:00</span>
+          </div>
+        </div>
+
+        <div class="volume-row">
+          <span>Volume</span>
+          <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
